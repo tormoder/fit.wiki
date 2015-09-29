@@ -3,17 +3,17 @@ the "Global Profile". A "Product Profile" is a subset of the Global Profile,
 only including a subset of type and message definitions. A custom product
 profile is a convenient way of controlling struct sizes and memory usage. 
 
-```gofit``` supports generating code for custom product profiles. This can be
+gofit supports generating code for custom product profiles. This can be
 done by editing the SDK profile workbook and invoking
 [fitgen](https://github.com/tormoder/gofit/tree/master/cmd/fitgen).  Every
 field definition with **a value greater than zero** in the ```EXAMPLE``` column
 of the ```Messages``` sheet will be included in the generated code.
 
 The gofit package will always use and update to the official FIT product
-profile bundled with the SDK. It would be natural to vendor the ```gofit```
+profile bundled with the SDK. It would be natural to vendor the gofit
 package if you want to use your own custom profile.
 
-See Section 3 *Overview of the FIT File protocol* [1] for more information
+See Section 3, "*Overview of the FIT File protocol*" [1], for more information
 about FIT product profiles.  
 
 ## Generation Example
