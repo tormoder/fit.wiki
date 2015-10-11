@@ -3,14 +3,14 @@ the "Global Profile". A "Product Profile" is a subset of the Global Profile,
 only including a subset of type and message definitions. A custom product
 profile is a convenient way of controlling struct sizes and memory usage. 
 
-gofit supports generating code for custom product profiles. This can be
+fit supports generating code for custom product profiles. This can be
 done by editing the SDK profile workbook and invoking
-[fitgen](https://github.com/tormoder/gofit/tree/master/cmd/fitgen).  Every
+[fitgen](https://github.com/tormoder/fit/tree/master/cmd/fitgen).  Every
 field definition with **a value greater than zero** in the ```EXAMPLE``` column
 of the ```Messages``` sheet will be included in the generated code.
 
-The gofit package will always use and update to the official FIT product
-profile bundled with the SDK. It would be natural to vendor the gofit
+The fit package will always use and update to the official FIT product
+profile bundled with the SDK. It would be natural to vendor the fit
 package if you want to use your own custom profile.
 
 See Section 3, "*Overview of the FIT File protocol*" [1], for more information
@@ -26,7 +26,7 @@ The example assumes the following:
 
 * ```$GOPATH``` set.
 * ```$GOPATH/bin``` in ```$PATH```.
-* You have ran: ```go get -u github.com/tormoder/gofit/...```
+* You have ran: ```go get -u github.com/tormoder/fit/...```
 * Python 3 available in ```$PATH``` (xlsx to csv conversion).
 * [xlrd](https://pypi.python.org/pypi/xlrd) Python library available (xlsx to
   csv conversion).  
@@ -43,7 +43,7 @@ SDK version), generating a profile is simple:
 2. Invoke ```fitgen``` with the zip filepath to generate the profile: 
 
         $ fitgen ~/dtmp/fit/FitSDKRelease_16.10.zip
-        fitgen: root src directory: /home/tormod/src/github.com/tormoder/gofit
+        fitgen: root src directory: /home/tormod/src/github.com/tormoder/fit
         fitgen: sdk version: 16.10
         fitgen: write-xls-to-file: done
         fitgen: xls-csv-gen: done
@@ -63,7 +63,7 @@ SDK version), generating a profile is simple:
         fitgen: done
 
 3. You should now see git listing the following files modified in the
-   ```gofit``` repository if ```fitgen``` exited successfully:
+   ```fit``` repository if ```fitgen``` exited successfully:
 
                 modified:   messages.go
                 modified:   profile.go
