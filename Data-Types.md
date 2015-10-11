@@ -34,7 +34,7 @@ interface.
 * Go type `time.Time` is used for FIT types `date_time` and `local_date_time`  
 
 * A FIT coordinate field (ending in `_lat` or `_long` and of type `sint32`) are
-  converted from semicircles to the custom floating point gofit types
+  converted from semicircles to the custom floating point fit package types
   `fit.Latitiude` or `fit.Longitude`.
 
 * An FIT array field is stored as a slice of the appropriate Go type described
