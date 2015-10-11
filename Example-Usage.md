@@ -1,5 +1,5 @@
 The following
-[example](https://github.com/tormoder/gofit/blob/master/example_test.go)
+[example](https://github.com/tormoder/fit/blob/master/example_test.go)
 demonstrates how to decode and inspect the contents of a basic Fit file.
 
 ```go
@@ -11,7 +11,7 @@ import (
 	"io/ioutil"
 	"path/filepath"
 
-	"github.com/tormoder/gofit"
+	"github.com/tormoder/fit"
 )
 
 func Example() {
