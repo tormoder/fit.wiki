@@ -37,13 +37,14 @@ interface.
   converted from semicircles to the custom floating point gofit types
   `fit.Latitiude` or `fit.Longitude`.
 
-* A scaled FIT type is stored as `float64`. Any scale and offset is applied
-  when decoding. 
-
 * An FIT array field is stored as a slice of the appropriate Go type described
   above.
 
 ## Notes
+
+* Scaled fields can be accessed using getter methods. They are named `GetFoofield()`
+  and return the field as a `float64` with any scale and offset applied. `NaN` is returned
+  if the underlying field has an invalid value (i.e. is not set).  
 
 * A Dynamic Field can have a different type depending on the reference fields.
   Type resolution is done using generated Get-methods for each dynamic field.
