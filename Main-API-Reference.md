@@ -1,5 +1,5 @@
 The main decoding interface is listed below. See
-[godoc](https://godoc.org/github.com/tormoder/gofit) for a complete list of FIT
+[godoc](https://godoc.org/github.com/tormoder/fit) for a complete list of FIT
 types and messages.
 
 
