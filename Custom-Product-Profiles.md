@@ -38,10 +38,11 @@ If you want to make no changes to the profile (e.g. just updating to a newer
 SDK version), generating a profile is simple:
 
 1. Download the desired version of the FIT SDK zip file. We will use
-   ```~/dl/FitSDKRelease_16.20.zip``` as the filepath in this example.
+   ```~/dl/FitSDKRelease_16.10.zip``` as the filepath in this example.
 
 2. Invoke ```fitgen``` with the zip filepath to generate the profile: 
 
+        $ fitgen ~/dl/FitSDKRelease_16.10.zip
         fitgen: root src directory: /home/tormod/src/github.com/tormoder/fit
         fitgen: sdk version: 16.10
         fitgen: write-xls-to-file: done
