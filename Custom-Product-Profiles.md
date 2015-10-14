@@ -42,12 +42,15 @@ SDK version), generating a profile is simple:
 
 2. Invoke ```fitgen``` with the zip filepath to generate the profile: 
 
-        $ fitgen ~/dtmp/fit/FitSDKRelease_16.10.zip
         fitgen: root src directory: /home/tormod/src/github.com/tormoder/fit
         fitgen: sdk version: 16.10
         fitgen: write-xls-to-file: done
         fitgen: xls-csv-gen: done
         fitgen: typegen: success
+        fitgen: msggen: Session should call expandComponents() on add in file_types.go
+        fitgen: msggen: Lap should call expandComponents() on add in file_types.go
+        fitgen: msggen: Record should call expandComponents() on add in file_types.go
+        fitgen: msggen: Event should call expandComponents() on add in file_types.go
         fitgen: msggen: success
         fitgen: profilegen: success
         fitgen: stringer: types done
