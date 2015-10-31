@@ -27,9 +27,6 @@ The example assumes the following:
 * ```$GOPATH``` set.
 * ```$GOPATH/bin``` in ```$PATH```.
 * You have ran: ```go get -u github.com/tormoder/fit/...```
-* Python 3 available in ```$PATH``` (xlsx to csv conversion).
-* [xlrd](https://pypi.python.org/pypi/xlrd) Python library available (xlsx to
-  csv conversion).  
 * FIT SDK Zip file available locally.
 
 #### Example 1: No profile changes 
@@ -38,15 +35,13 @@ If you want to make no changes to the profile (e.g. just updating to a newer
 SDK version), generating a profile is simple:
 
 1. Download the desired version of the FIT SDK zip file. We will use
-   ```~/dl/FitSDKRelease_16.10.zip``` as the filepath in this example.
+   ```~/dl/FitSDKRelease_16.20.zip``` as the filepath in this example.
 
 2. Invoke ```fitgen``` with the zip filepath to generate the profile: 
 
-        $ fitgen ~/dl/FitSDKRelease_16.10.zip
         fitgen: root src directory: /home/tormod/src/github.com/tormoder/fit
-        fitgen: sdk version: 16.10
-        fitgen: write-xls-to-file: done
-        fitgen: xls-csv-gen: done
+        fitgen: sdk version: 16.20
+        fitgen: parse workbook: done
         fitgen: typegen: success
         fitgen: msggen: Session should call expandComponents() on add in file_types.go
         fitgen: msggen: Lap should call expandComponents() on add in file_types.go
@@ -63,7 +58,6 @@ SDK version), generating a profile is simple:
         fitgen: mesgnum-vs-msgs: ----> mesgnum "Pad" has no corresponding message
         fitgen: mesgnum-vs-msgs: ----> mesgnum "GpsMetadata" has no corresponding message
         fitgen: mesgnum-vs-msgs: this may be automated in the future
-        fitgen: cleaning up
         fitgen: done
 
 3. You should now see git listing the following files modified in the
@@ -86,7 +80,7 @@ SDK version), generating a profile is simple:
 3. Invoke ```fitgen``` with the ***workbook*** as input. You can also
    provide an optional string flag describing your custom profile:
 
-        $ fitgen -sdkVersion MyProfile ~/dtmp/fit/FitSDKRelease_16.10/Profile.xlsx
+        $ fitgen -sdkVersion MyProfile ~/dtmp/fit/FitSDKRelease_16.20/Profile.xlsx
 
 4. You should see the same files modified as in the example above if ```fitgen```
    exited successfully.
