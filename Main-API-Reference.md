@@ -19,16 +19,18 @@ verified if headerOnly is true.
 ``` go
 type Fit struct {
     // Header is the FIT file header.
-    Header *Header
+    Header Header
 
     // CRC is the FIT file CRC.
     CRC uint16
 
+    // FileId is a message required for all FIT files.
+    FileId FileIdMsg
+
     // Common messages for all FIT file types.
-    FileId               FileIdMsg
-    FileCreator          FileCreatorMsg
-    TimestampCorrelation TimestampCorrelationMsg
-    DeviceInfo           DeviceInfoMsg
+    FileCreator          *FileCreatorMsg
+    TimestampCorrelation *TimestampCorrelationMsg
+    DeviceInfo           *DeviceInfoMsg
 
     // UnknownMessages is a map that maps an unknown message number to how
     // many times the message was encountered during encoding.
@@ -243,7 +245,7 @@ Header represents a FIT file header.
 
 ### func DecodeHeader
 ``` go
-func DecodeHeader(r io.Reader) (*Header, error)
+func DecodeHeader(r io.Reader) (Header, error)
 ```
 DecodeHeader returns the FIT file header without decoding the entire FIT
 file.
@@ -251,7 +253,7 @@ file.
 
 ### func DecodeHeaderAndFileID
 ``` go
-func DecodeHeaderAndFileID(r io.Reader) (*Header, *FileIdMsg, error)
+func DecodeHeaderAndFileID(r io.Reader) (Header, FileIdMsg, error)
 ```
 DecodeHeaderAndFileID returns the FIT file header and FileId message without
 decoding the entire FIT file. The FileId message must be present in all FIT
@@ -260,17 +262,17 @@ files.
 
 
 
-### func (\*Header) CheckIntegrity
+### func (Header) CheckIntegrity
 ``` go
-func (h *Header) CheckIntegrity() error
+func (h Header) CheckIntegrity() error
 ```
 CheckIntegrity verifies the FIT header CRC.
 
 
 
-### func (\*Header) MarshalJSON
+### func (Header) MarshalJSON
 ``` go
-func (h *Header) MarshalJSON() ([]byte, error)
+func (h Header) MarshalJSON() ([]byte, error)
 ```
 MarshalJSON implements the json.Marshaler interface.
 
