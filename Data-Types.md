@@ -28,8 +28,7 @@ Each FIT Type is declared as Go type with the appropriate base type as the
 underlying type (see the table above). Each type implements the `Stringer`
 interface.
 
-## Execptions
-
+## Exceptions
 
 * Go type `time.Time` is used for FIT types `date_time` and `local_date_time`  
 
