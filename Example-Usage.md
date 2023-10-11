@@ -8,7 +8,7 @@ package fit_test
 import (
 	"bytes"
 	"fmt"
-	"io/ioutil"
+	"os"
 	"path/filepath"
 
 	"github.com/tormoder/fit"
@@ -17,7 +17,7 @@ import (
 func Example() {
 	// Read our FIT test file data
 	testFile := filepath.Join("testdata", "fitsdk", "Activity.fit")
-	testData, err := ioutil.ReadFile(testFile)
+	testData, err := os.ReadFile(testFile)
 	if err != nil {
 		fmt.Println(err)
 		return
@@ -37,7 +37,7 @@ func Example() {
 	fmt.Println(fit.FileId.GetProduct())
 
 	// Inspect the FIT file type
-	fmt.Println(fit.FileType())
+	fmt.Println(fit.Type())
 
 	// Get the actual activity
 	activity, err := fit.Activity()
